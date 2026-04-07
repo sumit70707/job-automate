@@ -10,7 +10,7 @@ A lightweight, single-file job application automation tool built with pure HTML,
 
 > Fill in 3 fields → preview the email → hit Send. Done.
 
-![JobAutomate UI](https://i.imgur.com/placeholder.png)
+![JobAutomate UI](screenshot.png)
 
 ---
 
