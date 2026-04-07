@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JobAutomate — Sumit Shelke</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --border: #e2e0d8;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --text-muted: #9e9c94;
+      --accent: #1a1a2e;
+      --accent-hover: #2d2d4e;
+      --blue: #378ADD;
+      --success-bg: #eaf3de;
+      --success-text: #3b6d11;
+      --success-border: #97c459;
+      --error-bg: #fcebeb;
+      --error-text: #a32d2d;
+      --error-border: #f09595;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+
+    .container { width: 100%; max-width: 560px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-text .name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .brand-text .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .card-header {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .field { margin-bottom: 1.1rem; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(55,138,221,0.12);
+    }
+
+    .field input::placeholder { color: var(--text-muted); }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.5rem 0 1.25rem;
+    }
+
+    .preview-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .preview-subject {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-body {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .attachments-section { margin-bottom: 1.25rem; }
+
+    .attachments-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .attachments { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .att-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .att-pill svg {
+      width: 13px;
+      height: 13px;
+      stroke: #378ADD;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .send-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .send-btn:hover { background: var(--accent-hover); }
+    .send-btn:active { transform: scale(0.99); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .send-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .status {
+      margin-top: 1rem;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+      border: 1px solid;
+    }
+
+    .status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .status.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </div>
+    <div class="brand-text">
+      <div class="name">JobAutomate</div>
+      <div class="sub">by Sumit Shelke</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Send Job Application</div>
+
+    <div class="field">
+      <label>HR / Company Email</label>
+      <input type="email" id="hrEmail" placeholder="hr@company.com" oninput="updatePreview()"/>
+    </div>
+    <div class="field">
+      <label>Company Name</label>
+      <input type="text" id="companyName" placeholder="e.g. Infosys" oninput="updatePreview()"/>
+    </div>
+    <div class="field">
+      <label>Position Applying For</label>
+      <input type="text" id="position" placeholder="e.g. Java Developer" oninput="updatePreview()"/>
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-label">Email Preview</div>
+      <div class="preview-subject" id="previewSubject" style="font-style:italic;color:#9e9c94;">Fill in the fields above to preview</div>
+      <div class="preview-body" id="previewBody"></div>
+    </div>
+
+    <div class="attachments-section">
+      <div class="attachments-label">Resumes &amp; Cover Letter (Google Drive)</div>
+      <div class="attachments">
+        <div class="att-pill">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Sumit_Java_Developer.pdf
+        </div>
+        <div class="att-pill">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Cdac_Resume.pdf
+        </div>
+        <div class="att-pill">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Cover_Letter.pdf
+        </div>
+      </div>
+    </div>
+
+    <button class="send-btn" id="sendBtn" onclick="sendEmail()">
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      Send Application
+    </button>
+
+    <div class="status" id="statusMsg"></div>
+    <div class="note">Email sent via EmailJS · Resumes linked via Google Drive</div>
+  </div>
+
+</div>
+
+<script>
+  emailjs.init('reghYsu3Dd41OLpCd');
+
+  const RESUME_LINK = 'https://drive.google.com/file/d/1BJTGJOwkNfPJvw1U1_0Vrq9-85kXDxX1/view?usp=drive_link';
+  const CDAC_LINK   = 'https://drive.google.com/file/d/1rphq3TFUdr8DDmXvGouEoo2v1OaLTdkw/view?usp=drive_link';
+  const COVER_LINK  = 'https://drive.google.com/file/d/1Bi8I33JE2ecE0aQ6fvx0EkjpZtFrggd1/view?usp=drive_link';
+
+  function getEmailBody(position, company) {
+    const pos  = position || '"Position"';
+    const comp = company  || '"Company"';
+    return `Dear Hiring Team,
+
+I hope you are doing well.
+
+I am writing to apply for the "${pos}" position at "${comp}". I have recently completed my PG-DAC [Post Graduation Diploma in Advanced Computing] from IACSD Pune and hold a B.Tech. in ENTC from MIT Academy of Engineering, with strong academic performance and hands-on experience in Java backend development.
+
+I have experience working with Java, Spring Boot, REST APIs, Microservices, MySQL, Kafka, Redis, Docker, AWS and have completed internships where I contributed to backend development, payment processing systems, and microservices-based applications. I have also built a full-stack E-commerce microservices project with API Gateway, JWT authentication, Kafka event communication, and AWS deployment.
+
+Please find my resume and cover letter linked below for your consideration:
+
+Resume (Java Developer): ${RESUME_LINK}
+CDAC Resume: ${CDAC_LINK}
+Cover Letter: ${COVER_LINK}
+
+I would welcome the opportunity to discuss how my skills align with your requirements.
+
+Thank you for your time and consideration.
+
+Sincerely,
+Sumit Shelke
+Pune, Maharashtra
++91 9325365861
+sumitshelke707@gmail.com
+https://linkedin.com/in/sumit-shelke/
+https://github.com/sumit70707`;
+  }
+
+  function updatePreview() {
+    const pos    = document.getElementById('position').value.trim();
+    const comp   = document.getElementById('companyName').value.trim();
+    const subEl  = document.getElementById('previewSubject');
+    const bodyEl = document.getElementById('previewBody');
+
+    if (pos || comp) {
+      subEl.style.fontStyle = 'normal';
+      subEl.style.color = '#1a1a1a';
+      subEl.textContent = `Application for "${pos || 'Position'}"`;
+      bodyEl.textContent = getEmailBody(pos, comp);
+    } else {
+      subEl.style.fontStyle = 'italic';
+      subEl.style.color = '#9e9c94';
+      subEl.textContent = 'Fill in the fields above to preview';
+      bodyEl.textContent = '';
+    }
+  }
+
+  async function sendEmail() {
+    const email    = document.getElementById('hrEmail').value.trim();
+    const company  = document.getElementById('companyName').value.trim();
+    const position = document.getElementById('position').value.trim();
+    const statusEl = document.getElementById('statusMsg');
+    const btn      = document.getElementById('sendBtn');
+
+    statusEl.className = 'status';
+
+    if (!email || !company || !position) {
+      statusEl.className = 'status error';
+      statusEl.textContent = 'Please fill in all three fields before sending.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Sending...';
+
+    try {
+      await emailjs.send('service_lyeeogh', 'template_erapoar', {
+        email:   email,
+        subject: `Application for "${position}"`,
+        message: getEmailBody(position, company)
+      });
+
+      statusEl.className = 'status success';
+      statusEl.textContent = `Application sent successfully to ${email}!`;
+      document.getElementById('hrEmail').value     = '';
+      document.getElementById('companyName').value = '';
+      document.getElementById('position').value    = '';
+      updatePreview();
+    } catch (err) {
+      statusEl.className = 'status error';
+      statusEl.textContent = 'Failed to send: ' + (err.text || err.message || JSON.stringify(err));
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg> Send Application`;
+  }
+</script>
+</body>
+</html>
